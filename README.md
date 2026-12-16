@@ -21,6 +21,8 @@ Hardware documentation and further setup details will be added later.
 
 ![EMB-C wiring to the EMU hatch and front button boards](assets/1.jpg)
 
+![EMB-C board wiring diagram (single-lane example)](assets/emb_wiring_diagram.jpg)
+
 ## Installation examples
 
 ![EMB-C installed in EMU enclosures](assets/2.jpg)

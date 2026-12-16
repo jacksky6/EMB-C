@@ -21,6 +21,8 @@ Happy Hare 已集成对 EMB-C 主板的支持，目前可在
 
 ![EMB-C 与 EMU 舱门转接板及前置按键板的接线示意](assets/1.jpg)
 
+![EMB-C 主板接线图（以单通道接线为例）](assets/emb_wiring_diagram.jpg)
+
 ## 安装示例
 
 ![EMB-C 在 EMU 外壳中的安装实拍](assets/2.jpg)
