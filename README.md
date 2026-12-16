@@ -4,9 +4,13 @@
 
 EMB-C is a single-board solution for a two- to five-lane EMU.
 
-Happy Hare has integrated support for the EMB-C board. Support is currently available in the
+Happy Hare has integrated support for the EMB-C board via
+[PR #1501](https://github.com/moggieuk/Happy-Hare/pull/1501). Support is currently available in the
 [development branch](https://github.com/moggieuk/Happy-Hare/tree/development) and will be included
 in the stable 4.3 release.
+
+AFC has also added support for the EMB-C board, and
+[PR #925](https://github.com/AFCProject/AFC-Klipper-Add-On/pull/925) has been merged into its main branch.
 
 - [Happy-Hare-Config](Happy-Hare-Config/README.md): Happy Hare configuration templates.
 - [AFC-Config](AFC-Config/README.md): AFC configuration templates.

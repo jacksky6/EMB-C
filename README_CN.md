@@ -4,9 +4,13 @@
 
 EMB-C 是用于 2-5 通道 EMU 的单主板方案。
 
-Happy Hare 已集成对 EMB-C 主板的支持，目前可在
+Happy Hare 已通过 [PR #1501](https://github.com/moggieuk/Happy-Hare/pull/1501)
+集成对 EMB-C 主板的支持，目前可在
 [development 分支](https://github.com/moggieuk/Happy-Hare/tree/development) 中使用，
 并将随 4.3 正式版发布。
+
+AFC 也已完成对 EMB-C 主板的支持，相关
+[PR #925](https://github.com/AFCProject/AFC-Klipper-Add-On/pull/925) 已合并到主分支。
 
 - [Happy-Hare-Config](Happy-Hare-Config/README_CN.md)：Happy Hare 配置模板。
 - [AFC-Config](AFC-Config/README_CN.md)：AFC 配置模板。
