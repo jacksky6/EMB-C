@@ -37,16 +37,14 @@ AFC 也已完成对 EMB-C 主板的支持，相关
 上述恢复能力针对插件支持的温湿度传感器通信错误；温度读数超出配置的安全范围时，
 仍会触发 Klipper 正常的安全停机。
 
-## 主板配置模板
+## PIN 图
 
-- [Happy-Hare-Config](Happy-Hare-Config/README_CN.md)：Happy Hare 配置模板。
-- [AFC-Config](AFC-Config/README_CN.md)：AFC 配置模板。
+本主板的 PIN 丝印全部位于正面，引脚定义一目了然，直接查看下方正面图即可，
+无需另外提供专门的 PIN 图。
 
-在使用这些模板覆盖已有配置前，建议备份相关原始配置文件。这样在 Happy Hare 或 AFC 升级后出现兼容性问题时，可以更方便地恢复或排查。
+![EMB-C 正面及全部 PIN 丝印](assets/EMB-Front.jpg)
 
-硬件资料和更详细的使用说明将后续补充。
-
-![EMB-C 正面](assets/EMB-Front.jpg)
+![EMB-C 反面](assets/EMB-Back.jpg)
 
 ## 接线示意
 

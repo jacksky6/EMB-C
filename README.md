@@ -41,16 +41,15 @@ for setup and compatibility checks. Recovery applies to the add-on's supported
 temperature/humidity sensor communication errors; configured temperature limit
 violations still trigger the normal Klipper safety shutdown.
 
-## Board configuration templates
+## Pin identification
 
-- [Happy-Hare-Config](Happy-Hare-Config/README.md): Happy Hare configuration templates.
-- [AFC-Config](AFC-Config/README.md): AFC configuration templates.
+All pin labels are printed on the front of the EMB-C board, so pin assignments
+are visible at a glance. Use the front view below to identify pins; a separate
+pinout diagram is unnecessary.
 
-Before replacing any existing configuration with these templates, back up the original files. This makes it easier to recover from or investigate compatibility issues after Happy Hare or AFC upgrades.
+![EMB-C front view showing all pin labels](assets/EMB-Front.jpg)
 
-Hardware documentation and further setup details will be added later.
-
-![EMB-C front view](assets/EMB-Front.jpg)
+![EMB-C back view](assets/EMB-Back.jpg)
 
 ## Wiring diagram
 
