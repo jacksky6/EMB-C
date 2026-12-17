@@ -15,31 +15,19 @@ AFC has also added support for the EMB-C board, and
 ## Required I2C add-on and firmware compatibility
 
 > [!IMPORTANT]
-> **EMB-C has an onboard TCA9548A I2C multiplexer. Install and configure the
-> [TCA9548A Klipper add-on](https://github.com/jacksky6/TCA9548A-klipper-addon)
-> to use the temperature/humidity sensors connected through it.** This is required
-> with both Happy Hare and AFC; their board support does not replace the add-on.
+> 🌡️ **The onboard TCA9548A multiplexer currently supports temperature/humidity
+> sensors only and requires the TCA9548A Klipper add-on. It does not support
+> an NFC setup with one PN532 reader per mux channel.**
+>
+> 📡 **For NFC, connect a single PN532 to the I2C connector on the right side
+> of the board and use it as a Shared Reader.**
 
-The add-on selects the appropriate I2C channel for each sensor. Its ability to
-catch supported environment sensor I2C errors and retry without stopping Klipper
-depends on the firmware's I2C protocol:
+I2C error recovery requires **Klipper `v0.13.0-525-g8965958` or newer** and
+**matching EMB-C MCU firmware**. **Kalico currently does not support this feature**;
+sensor communication faults may still stop the printer.
 
-- **Klipper:** use **`v0.13.0-525-g8965958` or newer**, including
-  [commit `8965958a8b6c`](https://github.com/Klipper3d/klipper/commit/8965958a8b6c).
-  This adds the `i2c_transfer` protocol with `i2c_bus_status` responses, allowing
-  the add-on to handle errors such as `NACK` and `BUS_TIMEOUT` on the host.
-  **Update the Klipper host software and rebuild and flash the EMB-C MCU firmware
-  from matching source.** Updating only the host software is insufficient.
-- **Kalico:** the current main branch does **not** support this I2C error-reporting
-  feature. The add-on can run in legacy mode, but a missing or faulty sensor may
-  still cause an MCU shutdown and stop Kalico. Older Klipper versions have the same
-  limitation; installing the add-on alone does not enable error recovery.
-
-See the add-on's [installation guide](https://github.com/jacksky6/TCA9548A-klipper-addon#installation)
-and [I2C recovery feature check](https://github.com/jacksky6/TCA9548A-klipper-addon#i2c-recovery-check)
-for setup and compatibility checks. Recovery applies to the add-on's supported
-temperature/humidity sensor communication errors; configured temperature limit
-violations still trigger the normal Klipper safety shutdown.
+For installation, configuration, and compatibility details, see the
+[TCA9548A Klipper add-on repository](https://github.com/jacksky6/TCA9548A-klipper-addon).
 
 ## Pin identification
 

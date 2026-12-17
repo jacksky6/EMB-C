@@ -15,27 +15,18 @@ AFC 也已完成对 EMB-C 主板的支持，相关
 ## 必需的 I2C 插件与固件兼容性
 
 > [!IMPORTANT]
-> **EMB-C 板载 TCA9548A I2C 复用器，使用通过该复用器连接的温湿度传感器时，
-> 必须安装并配置 [TCA9548A Klipper 插件](https://github.com/jacksky6/TCA9548A-klipper-addon)。**
-> Happy Hare 和 AFC 均需要此插件；多色软件已支持主板，并不代表可以省略此插件。
+> 🌡️ **板载 TCA9548A 复用器目前仅支持温湿度计，需安装 TCA9548A Klipper 插件。
+> 不支持每个复用通道连接一个 PN532 的 NFC 应用形式。**
+>
+> 📡 **使用 NFC 时，可通过主板右侧的 I2C 接口连接一个 PN532，
+> 作为共享读卡器（Shared Reader）。**
 
-插件负责为各传感器切换对应的 I2C 通道。能否捕获受支持环境传感器的 I2C 通信错误，
-并在不停止 Klipper 的情况下重试，取决于固件是否支持新的 I2C 协议：
+I2C 错误捕获与恢复需要 **Klipper `v0.13.0-525-g8965958` 或更新版本**，
+并同步更新**匹配的 EMB-C MCU 固件**。**Kalico 目前不支持此特性**，
+传感器通信故障仍可能导致停机。
 
-- **Klipper：**需要 **`v0.13.0-525-g8965958` 或更新版本**，即包含
-  [提交 `8965958a8b6c`](https://github.com/Klipper3d/klipper/commit/8965958a8b6c)
-  的版本。该提交引入可返回 `i2c_bus_status` 的 `i2c_transfer` 协议，
-  使插件能在主机侧处理 `NACK`、`BUS_TIMEOUT` 等错误。
-  **必须同时更新 Klipper 上位机程序，并使用匹配源码重新编译、刷写 EMB-C 的 MCU 固件；
-  只更新上位机程序不够。**
-- **Kalico：**当前主分支**尚不支持上述 I2C 错误上报特性**。插件可以在旧协议模式下运行，
-  但传感器缺失或故障仍可能触发 MCU 停机，进而停止 Kalico。旧版 Klipper 也存在相同限制，
-  仅安装插件无法获得错误恢复能力。
-
-安装步骤及兼容性检查见插件的[安装说明](https://github.com/jacksky6/TCA9548A-klipper-addon/blob/main/README_CN.md#installation)
-和 [I2C 恢复特征检查](https://github.com/jacksky6/TCA9548A-klipper-addon/blob/main/README_CN.md#i2c-recovery-check)。
-上述恢复能力针对插件支持的温湿度传感器通信错误；温度读数超出配置的安全范围时，
-仍会触发 Klipper 正常的安全停机。
+安装、配置和兼容性细节请查看
+[TCA9548A Klipper 插件仓库](https://github.com/jacksky6/TCA9548A-klipper-addon/blob/main/README_CN.md)。
 
 ## PIN 图
 
